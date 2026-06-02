@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</head>
+
+<body>
+
+    <header class="navbar navbar-expand-lg bg-body-tertiary">
+        {% include 'sections/menu.html' %}
+    </header>
+    <div class="container-xxl bd-gutter mt-3 my-md-4 bd-layout">
+            {% if messages %}
+            {% for message in messages %}
+            {% if message.tags == 'error' %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+            {% else %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+            
+            {% if errors.login == 'Пользователь не найден или пароль неверен' %}
+            <div class="alert alert-danger">
+                Пользователь не найден или пароль неверен
+            </div>
+            {% endif %}
+
+        <form method="POST" action="{{ request.path }}">
+                <!-- Логин -->
+                <div class="mb-3">
+                    <label for="login" class="form-label">Логин <span class="text-danger">*</span></label>
+                    <input class="form-control {% if errors.login %}is-invalid{% endif %}" type="text" id="login" name="login" placeholder="Введите логин" required value="{{ data.login }}">
+                    {% if errors.login and errors.login != 'Пользователь не найден или пароль неверен' %}
+                    <div class="invalid-feedback">{{ errors.login }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Пароль -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Пароль <span class="text-danger">*</span></label>
+                    <input class="form-control {% if errors.password %}is-invalid{% endif %}" type="password" id="password" name="password"
+                        placeholder="Введите пароль" required>
+                    {% if errors.password %}
+                    <div class="invalid-feedback">{{ errors.password }}</div>
+                    {% endif %}
+                </div>
+
+            {% csrf_token %}
+            <div class="mb-3">
+                <button class="btn btn-primary" type="submit">Войти</button>
+            </div>
+        </form>
+
+        <!-- Регистрация -->
+        <div class="mb-3">
+            <p>Нет аккаунта? <a href="/registration" class="signup-link">Зарегистрироваться</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

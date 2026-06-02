@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <style>
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        /* Анимации для кнопок (Модуль 3) */
+        .btn-custom {
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background-color: #0056b3;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+        {% include 'sections/menu.html' %}
+    </header>
+    <div class="container-xxl bd-gutter mt-3 my-md-4 bd-layout text-center">
+        <h1 class="mb-4">Добро пожаловать на портал "Корочки.есть"</h1>
+        <p class="lead text-muted mb-5">Лучшие курсы дополнительного профессионального образования онлайн!</p>
+        
+        <div id="courseCarousel" class="carousel slide shadow-lg rounded" data-bs-ride="carousel" data-bs-interval="3000" style="max-width: 800px; margin: 0 auto;">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#courseCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#courseCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#courseCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#courseCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
+            <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                    <img src="{% static 'images/slide1.png' %}" class="d-block w-100" alt="Курс 1">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Основы алгоритмизации</h5>
+                        <p>Начните свой путь в программировании с нами.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/slide2.png' %}" class="d-block w-100" alt="Курс 2">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Основы веб-дизайна</h5>
+                        <p>Создавайте потрясающие и удобные интерфейсы.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/slide3.png' %}" class="d-block w-100" alt="Курс 3">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Проектирование баз данных</h5>
+                        <p>Научитесь грамотно организовывать хранение данных.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/slide4.png' %}" class="d-block w-100" alt="Курс 4">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Дополнительное образование</h5>
+                        <p>Повысьте свою квалификацию быстро и онлайн.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#courseCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Предыдущий</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#courseCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Следующий</span>
+            </button>
+        </div>
+        
+        <div class="mt-5">
+            {% if not user.is_authenticated %}
+            <a href="{% url 'registration' %}" class="btn btn-primary btn-lg btn-custom">Зарегистрироваться</a>
+            {% else %}
+            <a href="{% url 'make_bid' %}" class="btn btn-success btn-lg btn-custom">Подать заявку на обучение</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

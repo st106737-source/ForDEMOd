@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</head>
+
+<body>
+    <header class="navbar navbar-expand-lg bg-body-tertiary">
+        {% include 'sections/menu.html' %}
+    </header>
+    <div class="container-xxl bd-gutter mt-3 my-md-4 bd-layout">
+        <div class="container-fluid">
+
+            <div class="card">
+                <div class="card-header">
+                    Созданные заявки
+                </div>
+                <div class="card-body">
+                    {% if bids %}
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Название курса</th>
+                                <th scope="col">Начало обучения</th>
+                                <th scope="col">Способ оплаты</th>
+                                <th scope="col">Статус заявки</th>
+                                <th scope="col">Отзыв</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for bid in bids %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ bid.course_name }}</td>
+                                <td>{{ bid.start_date|date:"d.m.Y" }}</td>
+                                <td>{{ bid.payment_type.caption }}</td>
+                                <td>{{ bid.status.caption }}</td>
+                                <td>
+                                    {% if bid.status.caption == 'Обучение завершено' %}
+                                        {% if bid.review %}
+                                            <p>{{ bid.review }}</p>
+                                        {% else %}
+                                            <form method="post" action="{% url 'leave_review' bid.id %}">
+                                                {% csrf_token %}
+                                                <div class="input-group input-group-sm">
+                                                    <input type="text" class="form-control" name="review" placeholder="Оставьте отзыв..." required>
+                                                    <button class="btn btn-outline-primary" type="submit">Отправить</button>
+                                                </div>
+                                            </form>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted">Недоступно</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <h2>Здесь будут ваши заявки</h2>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
