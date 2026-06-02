@@ -7,4 +7,3 @@ env/
 venv/
 .env
 .venv/
-db.sqlite3
